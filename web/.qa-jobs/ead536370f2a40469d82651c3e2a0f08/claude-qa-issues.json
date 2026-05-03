@@ -1,0 +1,66 @@
+{
+  "executiveSummary": "The live page at https://www.excitel.com/blogs/does-weather-affect-fiber-internet-india/ is largely consistent with the reference document. Meta tags, page title, URL structure, all body paragraphs, the H1 heading, five H2 section headings, and both in-content hyperlinks match the specification exactly. Four issues were identified across the heading, link, image, and extra categories — none of which affect the core article text, but two are visible to end users and one represents a structural deviation from the specification.",
+  "confidenceNotes": "High confidence on all four reported issues. Meta, paragraph, and link (in-content) categories were verified by direct text comparison between the reference document and live page extracted data. The FAQ heading discrepancy is confirmed by the reference document HTML which explicitly uses p/strong tags. The \"3Your\" garbled text is directly visible in the live page links data. The trailing-slash inconsistency is confirmed by comparing two href values in the links array. Empty alt attributes are confirmed by the images array. No issues were found in the duplicate or paragraph categories — content matched the reference verbatim. Confidence is slightly lower on the image alt-text issue for purely decorative images, as intent (decorative vs. functional) cannot always be determined without CMS access.",
+  "summary": {
+    "severity": {
+      "high": 0,
+      "medium": 2,
+      "low": 2
+    },
+    "category": {
+      "heading": 1,
+      "extra": 1,
+      "link": 1,
+      "image": 1
+    },
+    "total": 4
+  },
+  "issues": [
+    {
+      "category": "heading",
+      "severity": "medium",
+      "title": "FAQ Questions Rendered as H3 Headings Instead of Specified Bold Paragraphs",
+      "description": "The reference document specifies the three FAQ questions (\"Does rain affect fibre internet?\", \"Why does Wi-Fi stop during power cuts?\", \"Is fibre better than wireless in bad weather?\") as bold paragraphs using <p><strong>…</strong></p> markup. The live page instead renders all three as <h3> heading elements. This deviates from the approved document structure and alters the semantic outline of the page.",
+      "expected": "FAQ questions formatted as bold paragraphs: <p><strong>Does rain affect fibre internet?</strong></p> (and similarly for the other two questions)",
+      "actual": "FAQ questions formatted as H3 headings: h3: Does rain affect fibre internet?, h3: Why does Wi-Fi stop during power cuts?, h3: Is fibre better than wireless in bad weather?",
+      "evidence": "Reference document HTML: <p><strong>Does rain affect fibre internet?</strong></p>. Live page headings data: h3: Does rain affect fibre internet?, h3: Why does Wi-Fi stop during power cuts?, h3: Is fibre better than wireless in bad weather?",
+      "screenshotRefs": [
+        "live-page.png"
+      ]
+    },
+    {
+      "category": "extra",
+      "severity": "medium",
+      "title": "Garbled Link Text in Recent Articles Sidebar — \"3Your\" Token",
+      "description": "The 'Recent Articles' sidebar widget displays a link with corrupted text: \"What is a VPN, and Should You Use One 3Your Home Internet in India?\". The token \"3Your\" is clearly a character encoding or copy-paste error and renders nonsensically to users. It likely should read \"for Your\" (or a similar preposition).",
+      "expected": "Correctly rendered link title, e.g. \"What is a VPN, and Should You Use One for Your Home Internet in India?\"",
+      "actual": "\"What is a VPN, and Should You Use One 3Your Home Internet in India?\"",
+      "evidence": "Live page body text and links data: {\"text\": \"What is a VPN, and Should You Use One 3Your Home Internet in India?\", \"href\": \"https://www.excitel.com/blogs/what-is-vpn-home-internet-india/\"}",
+      "screenshotRefs": [
+        "live-page.png"
+      ]
+    },
+    {
+      "category": "link",
+      "severity": "low",
+      "title": "Inconsistent Trailing Slash on 'Get Excitel Connection' CTA URL",
+      "description": "The 'Get Excitel Connection' call-to-action link appears multiple times on the page with slightly inconsistent destination URLs: most instances resolve to https://promo.excitel.com/all/ (with trailing slash), but at least one instance uses https://promo.excitel.com/all (without trailing slash). While both may redirect to the same destination, the inconsistency can cause unnecessary redirects and minor tracking discrepancies.",
+      "expected": "All 'Get Excitel Connection' CTA links consistently use the same canonical URL (with trailing slash): https://promo.excitel.com/all/",
+      "actual": "One CTA link uses https://promo.excitel.com/all (no trailing slash); others use https://promo.excitel.com/all/",
+      "evidence": "Live page links data includes: {\"href\": \"https://promo.excitel.com/all\"} and {\"href\": \"https://promo.excitel.com/all/\"}",
+      "screenshotRefs": []
+    },
+    {
+      "category": "image",
+      "severity": "low",
+      "title": "Multiple UI/Template Images Have Empty Alt Attributes",
+      "description": "Four images on the page — the menu icon logo (menu-icon-logo.png), the WhatsApp floating icon (logos_whatsapp-icon_new.png), the 'Get Excitel' side CTA button (get-excitel-side-button.png), and a target/pin icon (target.png) — all carry empty alt=\"\" attributes. The CTA button in particular is a functional interactive element and should carry descriptive alternative text for accessibility compliance.",
+      "expected": "Functional/interactive images should have descriptive alt text (e.g. alt=\"Get Excitel Connection\"). Purely decorative images may use alt=\"\" but should be confirmed intentional.",
+      "actual": "alt=\"\" on menu-icon-logo.png, logos_whatsapp-icon_new.png, get-excitel-side-button.png, and target.png",
+      "evidence": "Live page images data: {\"src\": \"...menu-icon-logo.png\", \"alt\": \"\"}, {\"src\": \"...logos_whatsapp-icon_new.png\", \"alt\": \"\"}, {\"src\": \"...get-excitel-side-button.png\", \"alt\": \"\"}, {\"src\": \"...target.png\", \"alt\": \"\"}",
+      "screenshotRefs": [
+        "live-page.png"
+      ]
+    }
+  ]
+}
